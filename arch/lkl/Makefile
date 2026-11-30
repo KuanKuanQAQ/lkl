@@ -65,7 +65,8 @@ LKL_ENTRY_POINTS += lkl_evl_strcmp lkl_evl_strncmp lkl_evl_strncpy \
 		lkl_evl_strsep lkl_evl_simple_strtol lkl_evl_hashlen_string \
 		lkl_evl_rb_insert_color lkl_evl_rb_erase lkl_evl_rb_next \
 		lkl_evl_rb_replace_node lkl_evl_find_first_bit \
-		lkl_evl_find_first_zero_bit lkl_evl_int_sqrt lkl_evl_ns_to_timespec64
+		lkl_evl_find_first_zero_bit lkl_evl_int_sqrt lkl_evl_ns_to_timespec64 \
+		lkl_evl_selftest
 
 ifeq ($(CONFIG_OUTPUT_FORMAT),elf32-i386)
 LKL_ENTRY_POINTS += \

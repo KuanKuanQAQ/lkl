@@ -137,6 +137,35 @@ out:
 	return ret;
 }
 
+long lkl_call_in_host_ctx(long (*fn)(void *), void *arg)
+{
+	struct task_struct *task = host0;
+	long ret;
+
+	ret = lkl_cpu_get();
+	if (ret < 0)
+		return ret;
+
+	if (lkl_ops->tls_get) {
+		task = lkl_ops->tls_get(task_key);
+		if (!task) {
+			ret = new_host_task(&task, 0);
+			if (ret)
+				goto out;
+			lkl_ops->tls_set(task_key, task);
+		}
+	}
+
+	switch_to_host_task(task);
+
+	ret = fn(arg);
+
+out:
+	lkl_cpu_put();
+
+	return ret;
+}
+
 static struct task_struct *idle_host_task;
 
 /* called from idle, don't failed, don't block */

@@ -4,6 +4,7 @@
 int syscalls_init(void);
 void syscalls_cleanup(void);
 long lkl_syscall(long no, long *params);
+long lkl_call_in_host_ctx(long (*fn)(void *), void *arg);
 void wakeup_idle_host_task(void);
 long lkl_sys_halt(void);
 
