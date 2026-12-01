@@ -66,7 +66,11 @@ LKL_ENTRY_POINTS += lkl_evl_strcmp lkl_evl_strncmp lkl_evl_strncpy \
 		lkl_evl_rb_insert_color lkl_evl_rb_erase lkl_evl_rb_next \
 		lkl_evl_rb_replace_node lkl_evl_find_first_bit \
 		lkl_evl_find_first_zero_bit lkl_evl_int_sqrt lkl_evl_ns_to_timespec64 \
-		lkl_evl_selftest
+		lkl_evl_selftest \
+		lkl_evl_vfs_init lkl_evl_node_register lkl_evl_node_unregister \
+		lkl_evl_node_exists lkl_evl_files_alloc lkl_evl_files_put \
+		lkl_evl_fd_open lkl_evl_fd_bind_cookie lkl_evl_fd_anon \
+		lkl_evl_fd_close lkl_evl_fd_dup lkl_evl_fd_fcntl
 
 ifeq ($(CONFIG_OUTPUT_FORMAT),elf32-i386)
 LKL_ENTRY_POINTS += \
